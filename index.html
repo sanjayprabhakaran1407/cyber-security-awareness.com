@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="title">Cybersecurity Awareness Portal</title>
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #0a1931, #185adb, #00b4d8);
+    color: #fff;
+    line-height: 1.6;
+}
+
+/* Header - Mobile Responsive */
+header {
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+    position: sticky;
+    top: 0;
+    z-index: 999;
+}
+
+.logo-title {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+#site-logo {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+header h1 {
+    font-size: 1.3rem;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    padding: 0.3rem 0.5rem;
+    transition: all 0.3s;
+}
+
+nav a:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 5px;
+}
+
+.language-selector {
+    margin-top: 0.5rem;
+}
+
+.language-selector select {
+    padding: 0.5rem;
+    border-radius: 5px;
+    border: none;
+    background: rgba(255, 255, 255, 0.9);
+    color: #000;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+/* SDG Banner */
+.sdg-banner {
+    background: linear-gradient(90deg, #00337c, #0055ff);
+    color: white;
+    text-align: center;
+    padding: 1rem;
+    font-size: 1.1rem;
+    letter-spacing: 0.5px;
+    font-weight: 500;
+}
+
+/* Hero Section */
+.hero {
+    position: relative;
+    height: 90vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    background: url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1600&q=80') no-repeat center center/cover;
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 700px;
+    padding: 2rem;
+    animation: fadeInUp 1.2s ease-in-out;
+}
+
+.hero-content h2 {
+    font-size: 2.8rem;
+    margin-bottom: 1rem;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Section Colors */
+.section {
+    padding: 3rem 2rem;
+    text-align: center;
+    color: white;
+}
+
+#threats { background: linear-gradient(135deg, #001f54, #0055ff); }
+#tips { background: linear-gradient(135deg, #003049, #f77f00); }
+#quiz { background: linear-gradient(135deg, #14213d, #0077b6); }
+#faq { background: linear-gradient(135deg, #003049, #185adb); }
+#resources { background: linear-gradient(135deg, #0a9396, #94d2bd); color: #001219; }
+
+/* Cards - Responsive Grid */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+.card {
+    background: rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.5);
+}
+
+.card h3 {
+    margin-bottom: 0.5rem;
+    font-size: 1.3rem;
+}
+
+.card p {
+    font-size: 1rem;
+}
+
+.card a {
+    color: #fff;
+    text-decoration: underline;
+}
+
+/* Buttons */
+button {
+    background: #00b4d8;
+    color: white;
+    border: none;
+    padding: 0.7rem 1.5rem;
+    border-radius: 6px;
+    font-size: 1rem;
+    transition: background 0.3s, transform 0.2s;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #0077b6;
+    transform: scale(1.05);
+}
+
+/* Quiz */
+.quiz-box, .quiz-result {
+    background: rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    max-width: 600px;
+    margin: 1rem auto;
+}
+
+.quiz-box h3 {
+    color: #fff;
+    margin-bottom: 1.5rem;
+    font-size: 1.3rem;
+}
+
+.quiz-box button {
+    display: block;
+    width: 100%;
+    margin-top: 0.8rem;
+    text-align: left;
+    padding: 1rem;
+    font-size: 1rem;
+}
+
+.quiz-result h3 {
+    color: #fff;
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+}
+
+/* FAQ Section */
+.faq-list {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.faq-item {
+    background: rgba(255,255,255,0.1);
+    border-radius: 12px;
+    margin-bottom: 1rem;
+    padding: 1.5rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+.faq-q {
+    font-size: 1.15rem;
+    margin-bottom: 0.7rem;
+    font-weight: 600;
+    color: #ffd700;
+}
+
+.faq-a {
+    color: #d1ecf1;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+/* Back to Top */
+#topBtn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #00b4d8;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    width: 50px;
+    height: 50px;
+    cursor: pointer;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
+    display: none;
+    z-index: 998;
+}
+
+#topBtn.show { display: block; }
+#topBtn:hover { background: #0077b6; }
+
+/* Footer */
+footer {
+    background: #001f54;
+    color: white;
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 0.95rem;
+}
+
+/* Animations */
+.animate { animation: fadeIn 0.6s ease-in-out; }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* AI Chatbot - Enhanced */
+#chatbot {
+    position: fixed;
+    bottom: 90px;
+    right: 20px;
+    z-index: 1000;
+}
+
+#chatbot-toggle {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #00b4d8, #0077b6);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    font-size: 1.8rem;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+#chatbot-toggle:hover { 
+    transform: scale(1.1);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.6);
+}
+
+#chatbot-window {
+    position: absolute;
+    bottom: 80px;
+    right: 0;
+    width: 350px;
+    height: 500px;
+    background: rgba(10, 25, 49, 0.98);
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 2px solid rgba(0, 180, 216, 0.3);
+}
+
+#chat-header {
+    background: linear-gradient(135deg, #00337c, #0055ff);
+    padding: 1rem;
+    color: white;
+    font-weight: 600;
+    border-radius: 15px 15px 0 0;
+}
+
+#chat-messages {
+    flex: 1;
+    padding: 1rem;
+    overflow-y: auto;
+    color: white;
+}
+
+#chat-messages::-webkit-scrollbar {
+    width: 6px;
+}
+
+#chat-messages::-webkit-scrollbar-thumb {
+    background: rgba(0, 180, 216, 0.5);
+    border-radius: 10px;
+}
+
+.bot-message, .user-message {
+    margin-bottom: 0.8rem;
+    padding: 0.8rem;
+    border-radius: 8px;
+    max-width: 85%;
+    word-wrap: break-word;
+    animation: messageSlide 0.3s ease;
+}
+
+@keyframes messageSlide {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.bot-message { 
+    background: rgba(0, 119, 182, 0.3);
+    margin-right: auto;
+    border-left: 3px solid #00b4d8;
+}
+
+.user-message { 
+    background: #00b4d8;
+    margin-left: auto;
+    text-align: right;
+    border-right: 3px solid #0077b6;
+}
+
+#chat-input-area {
+    display: flex;
+    border-top: 1px solid rgba(255,255,255,0.2);
+    background: rgba(0, 0, 0, 0.3);
+}
+
+#chat-input {
+    flex: 1;
+    padding: 0.8rem;
+    border: none;
+    background: transparent;
+    color: white;
+    outline: none;
+    font-size: 0.95rem;
+}
+
+#chat-input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+#chat-send {
+    background: #00b4d8;
+    border: none;
+    padding: 0.8rem 1.2rem;
+    cursor: pointer;
+    color: white;
+    font-weight: 600;
+    transition: background 0.3s;
+}
+
+#chat-send:hover { 
+    background: #0077b6;
+}
+
+/* ============================================
+   MOBILE RESPONSIVE DESIGN - MEDIA QUERIES
+   ============================================ */
+
+/* Tablets and Small Laptops (max-width: 1024px) */
+@media screen and (max-width: 1024px) {
+    .hero-content h2 {
+        font-size: 2.3rem;
+    }
+    
+    .hero-content p {
+        font-size: 1.1rem;
+    }
+    
+    .cards {
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    }
+}
+
+/* Tablets Portrait (max-width: 768px) */
+@media screen and (max-width: 768px) {
+    header {
+        flex-direction: column;
+        padding: 1rem;
+        text-align: center;
+    }
+    
+    header h1 {
+        font-size: 1.1rem;
+    }
+    
+    nav ul {
+        justify-content: center;
+        margin-top: 0.5rem;
+        gap: 0.5rem;
+    }
+    
+    nav a {
+        font-size: 0.85rem;
+        padding: 0.3rem 0.5rem;
+    }
+    
+    .sdg-banner {
+        font-size: 0.95rem;
+        padding: 0.8rem;
+    }
+    
+    .hero {
+        height: 70vh;
+    }
+    
+    .hero-content h2 {
+        font-size: 2rem;
+    }
+    
+    .hero-content p {
+        font-size: 1rem;
+    }
+    
+    .section {
+        padding: 2rem 1rem;
+    }
+    
+    .section h2 {
+        font-size: 1.8rem;
+    }
+    
+    .cards {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 0.8rem;
+    }
+    
+    .card {
+        padding: 1.2rem;
+    }
+    
+    .quiz-box, .quiz-result {
+        padding: 1.5rem;
+        margin: 1rem;
+    }
+    
+    .faq-list {
+        padding: 0 1rem;
+    }
+    
+    #chatbot-window {
+        width: 300px;
+        height: 450px;
+    }
+}
+
+/* Mobile Devices (max-width: 480px) */
+@media screen and (max-width: 480px) {
+    header h1 {
+        font-size: 1rem;
+    }
+    
+    #site-logo {
+        width: 35px;
+        height: 35px;
+    }
+    
+    nav ul {
+        flex-direction: column;
+        gap: 0.3rem;
+        width: 100%;
+    }
+    
+    nav a {
+        display: block;
+        text-align: center;
+        padding: 0.5rem;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 5px;
+    }
+    
+    .sdg-banner {
+        font-size: 0.85rem;
+        padding: 0.7rem 0.5rem;
+    }
+    
+    .hero {
+        height: 60vh;
+    }
+    
+    .hero-content {
+        padding: 1rem;
+    }
+    
+    .hero-content h2 {
+        font-size: 1.6rem;
+    }
+    
+    .hero-content p {
+        font-size: 0.9rem;
+    }
+    
+    button {
+        padding: 0.6rem 1.2rem;
+        font-size: 0.9rem;
+    }
+    
+    .section {
+        padding: 2rem 0.8rem;
+    }
+    
+    .section h2 {
+        font-size: 1.5rem;
+    }
+    
+    .cards {
+        grid-template-columns: 1fr;
+        padding: 0 0.5rem;
+    }
+    
+    .card {
+        padding: 1rem;
+    }
+    
+    .card h3 {
+        font-size: 1.1rem;
+    }
+    
+    .quiz-box, .quiz-result {
+        padding: 1rem;
+        margin: 0.5rem;
+    }
+    
+    .quiz-box h3 {
+        font-size: 1.1rem;
+    }
+    
+    .quiz-box button {
+        padding: 0.8rem;
+        font-size: 0.9rem;
+    }
+    
+    .faq-item {
+        padding: 1rem;
+    }
+    
+    .faq-q {
+        font-size: 1rem;
+    }
+    
+    .faq-a {
+        font-size: 0.9rem;
+    }
+    
+    #topBtn {
+        width: 45px;
+        height: 45px;
+        font-size: 1.3rem;
+        bottom: 15px;
+        right: 15px;
+    }
+    
+    #chatbot {
+        bottom: 75px;
+        right: 15px;
+    }
+    
+    #chatbot-toggle {
+        width: 50px;
+        height: 50px;
+        font-size: 1.5rem;
+    }
+    
+    #chatbot-window {
+        width: calc(100vw - 30px);
+        height: 400px;
+        right: -15px;
+        bottom: 70px;
+    }
+    
+    footer {
+        font-size: 0.85rem;
+        padding: 1rem;
+    }
+}
+
+/* Very Small Mobile Devices (max-width: 320px) */
+@media screen and (max-width: 320px) {
+    .hero-content h2 {
+        font-size: 1.4rem;
+    }
+    
+    .section h2 {
+        font-size: 1.3rem;
+    }
+    
+    .cards {
+        gap: 0.5rem;
+    }
+    
+    #chatbot-window {
+        height: 350px;
+    }
+}
+
+/* Landscape Orientation for Mobile */
+@media screen and (max-height: 600px) and (orientation: landscape) {
+    .hero {
+        height: 100vh;
+    }
+    
+    .hero-content h2 {
+        font-size: 1.5rem;
+    }
+    
+    .hero-content p {
+        font-size: 0.9rem;
+    }
+    
+    #chatbot-window {
+        height: 300px;
+    }
+}
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo-title">
+            <img id="site-logo" src="https://cdn-icons-png.flaticon.com/512/6195/6195699.png" alt="Logo">
+            <h1 id="header-title">Cybersecurity Awareness Portal</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#threats" id="nav-threats">Threats</a></li>
+                <li><a href="#tips" id="nav-tips">Safety Tips</a></li>
+                <li><a href="#quiz" id="nav-quiz">Quiz</a></li>
+                <li><a href="#faq" id="nav-faq">FAQ</a></li>
+                <li><a href="#resources" id="nav-resources">Resources</a></li>
+            </ul>
+        </nav>
+        <div class="language-selector">
+            <select id="languageSelect">
+                <option value="en">English</option>
+                <option value="ta">தமிழ்</option>
+            </select>
+        </div>
+    </header>
+
+    <!-- SDG Banner -->
+    <div class="sdg-banner" id="sdg-text">
+        Stay Alert, Stay Protected: Cyber Safety Is Everyone's Responsibility | SDG 16: Peace, Justice and Strong Institutions
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="overlay"></div>
+        <div class="hero-content">
+            <h2 id="hero-title">Be smart, be safe online</h2>
+            <p id="hero-desc">Protect your personal data and privacy from cyber threats through awareness and prevention.</p>
+            <button onclick="document.querySelector('#quiz').scrollIntoView({behavior: 'smooth'})" id="hero-btn">Take the awareness quiz</button>
+        </div>
+    </section>
+
+    <!-- Common Threats Section -->
+    <section id="threats" class="section">
+        <h2 id="threats-title">Common Online Threats</h2>
+        <div class="cards">
+            <div class="card">
+                <h3>🎣 Phishing</h3>
+                <p>Fake emails trick users into revealing personal information.</p>
+            </div>
+            <div class="card">
+                <h3>🦠 Malware</h3>
+                <p>Malicious software that damages or steals data.</p>
+            </div>
+            <div class="card">
+                <h3>🔒 Ransomware</h3>
+                <p>Encrypts your files and demands payment to unlock them.</p>
+            </div>
+            <div class="card">
+                <h3>🎭 Identity Theft</h3>
+                <p>Criminals steal personal data to commit fraud.</p>
+            </div>
+            <div class="card">
+                <h3>🕵️ Social Engineering</h3>
+                <p>Manipulating people to break security procedures.</p>
+            </div>
+            <div class="card">
+                <h3>💥 DDoS Attacks</h3>
+                <p>Overloads systems with traffic, causing website crashes.</p>
+            </div>
+            <div class="card">
+                <h3>🕷️ Spyware</h3>
+                <p>Tracks your activities and sends info to hackers.</p>
+            </div>
+            <div class="card">
+                <h3>🔓 Data Breach</h3>
+                <p>Unauthorized access leading to exposure of sensitive data.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Safety Tips Section -->
+    <section id="tips" class="section">
+        <h2 id="tips-title">Online Safety Tips</h2>
+        <div class="cards">
+            <div class="card">
+                <h3>🔑 Strong Passwords</h3>
+                <p>Use unique passwords with symbols and numbers.</p>
+            </div>
+            <div class="card">
+                <h3>🔐 Two-Factor Authentication</h3>
+                <p>Add an extra layer of login security.</p>
+            </div>
+            <div class="card">
+                <h3>🔍 Verify Links</h3>
+                <p>Check links before clicking unknown URLs.</p>
+            </div>
+            <div class="card">
+                <h3>🔄 Update Software</h3>
+                <p>Keep apps and systems updated to fix security flaws.</p>
+            </div>
+            <div class="card">
+                <h3>📶 Secure Wi-Fi</h3>
+                <p>Avoid using public Wi-Fi for banking or shopping.</p>
+            </div>
+            <div class="card">
+                <h3>💾 Backup Data</h3>
+                <p>Regular backups protect against data loss.</p>
+            </div>
+            <div class="card">
+                <h3>🛡️ Use Antivirus</h3>
+                <p>Use trusted antivirus to block threats.</p>
+            </div>
+            <div class="card">
+                <h3>📱 App Permissions</h3>
+                <p>Only allow necessary access to apps.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quiz Section -->
+    <section id="quiz" class="section">
+        <h2 id="quiz-title">Cyber Safety Quiz</h2>
+        <div class="quiz-box">
+            <h3 id="question">Question appears here</h3>
+            <div id="options"></div>
+        </div>
+        <div class="quiz-result" style="display: none;">
+            <h3 id="scoreText">You scored 0 / 15</h3>
+            <button id="restartBtn">Restart Quiz</button>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="section">
+        <h2 id="faq-title">Frequently Asked Questions</h2>
+        <div class="faq-list">
+            <div class="faq-item">
+                <div class="faq-q">❓ What should I do if I receive a suspicious email?</div>
+                <div class="faq-a">Do not click any links or download attachments. Report it and delete the email immediately.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">❓ How often should I change my passwords?</div>
+                <div class="faq-a">Change your passwords every 3–6 months, especially for important accounts.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">❓ Is it safe to use public Wi-Fi?</div>
+                <div class="faq-a">Avoid using public Wi-Fi for any sensitive transactions, including banking and shopping.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">❓ What is two-factor authentication (2FA)?</div>
+                <div class="faq-a">It's an extra layer of security requiring something you know (password) and something you have (security code).</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">❓ How can I protect my computer from viruses?</div>
+                <div class="faq-a">Regularly update software, install trusted antivirus, and avoid downloading unknown files.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources Section -->
+    <section id="resources" class="section">
+        <h2 id="res-title">Useful Resources</h2>
+        <p id="res-text">Visit official cybersecurity websites for more awareness and learning materials.</p>
+        <div class="cards">
+            <div class="card">
+                <h3>🌐 NIST</h3>
+                <p><a href="https://www.nist.gov/cyberframework" target="_blank">National Institute of Standards</a></p>
+            </div>
+            <div class="card">
+                <h3>🔒 CISA</h3>
+                <p><a href="https://www.cisa.gov" target="_blank">Cybersecurity & Infrastructure Security</a></p>
+            </div>
+            <div class="card">
+                <h3>🛡️ Stay Safe Online</h3>
+                <p><a href="https://staysafeonline.org" target="_blank">Online Safety Education</a></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Cybersecurity Awareness Portal | Supporting SDG 16</p>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="topBtn" title="Go to top">↑</button>
+
+    <!-- AI Chatbot -->
+    <div id="chatbot">
+        <div id="chatbot-toggle">💬</div>
+        <div id="chatbot-window" style="display: none;">
+            <div id="chat-header">
+                <span>🤖 Security Assistant</span>
+                <span id="chat-close" style="cursor: pointer; float: right;">✖</span>
+            </div>
+            <div id="chat-messages">
+                <div class="bot-message">Hi! I'm your cybersecurity assistant. Ask me anything about online safety!</div>
+            </div>
+            <div id="chat-input-area">
+                <input type="text" id="chat-input" placeholder="Type your question...">
+                <button id="chat-send">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+document.addEventListener("DOMContentLoaded", () => {
+    
+    // ===============================================
+    // QUIZ DATA - EXPANDED TO 15 QUESTIONS
+    // ===============================================
+    const quizData = [
+        {
+            question: "What is the safest way to protect your password?",
+            options: ["Use same password everywhere", "Use a strong unique password", "Share with friends"],
+            answer: 1
+        },
+        {
+            question: "Which is a sign of a phishing email?",
+            options: ["Official domain name", "Poor grammar & urgent tone", "Proper company signature"],
+            answer: 1
+        },
+        {
+            question: "What should you do before clicking a link?",
+            options: ["Check the URL", "Click first, think later", "Ignore it"],
+            answer: 0
+        },
+        {
+            question: "What is two-factor authentication (2FA)?",
+            options: ["A type of virus", "A second layer of login security", "A password recovery tool"],
+            answer: 1
+        },
+        {
+            question: "Which of these is a safe online behavior?",
+            options: ["Using public Wi-Fi for banking", "Sharing OTPs with friends", "Logging out after use on shared devices"],
+            answer: 2
+        },
+        {
+            question: "What type of malware encrypts your files and demands payment?",
+            options: ["Spyware", "Ransomware", "Adware"],
+            answer: 1
+        },
+        {
+            question: "How often should you update your software?",
+            options: ["Never, it's not important", "As soon as updates are available", "Once a year"],
+            answer: 1
+        },
+        {
+            question: "What does HTTPS in a website URL indicate?",
+            options: ["The site is slow", "The connection is secure", "The site has ads"],
+            answer: 1
+        },
+        {
+            question: "What is the purpose of antivirus software?",
+            options: ["Speed up computer", "Detect and remove malware", "Download files faster"],
+            answer: 1
+        },
+        {
+            question: "What should you do if you suspect your account has been hacked?",
+            options: ["Ignore it", "Change password immediately", "Share on social media"],
+            answer: 1
+        },
+        {
+            question: "Which password is the strongest?",
+            options: ["password123", "m#P52s@ap$V", "12345678"],
+            answer: 1
+        },
+        {
+            question: "What is social engineering in cybersecurity?",
+            options: ["Building social networks", "Manipulating people to reveal sensitive info", "Engineering software"],
+            answer: 1
+        },
+        {
+            question: "Is it safe to download attachments from unknown senders?",
+            options: ["Yes, always", "No, never", "Only if it looks interesting"],
+            answer: 1
+        },
+        {
+            question: "What does a firewall do?",
+            options: ["Puts out fires in computers", "Monitors and controls network traffic", "Speeds up internet"],
+            answer: 1
+        },
+        {
+            question: "What is the best practice for backing up important data?",
+            options: ["Never backup", "Backup regularly to multiple locations", "Backup once and forget"],
+            answer: 1
+        }
+    ];
+
+    let currentQuiz = 0;
+    let score = 0;
+
+    const questionEl = document.getElementById("question");
+    const optionsEl = document.getElementById("options");
+    const quizBox = document.querySelector(".quiz-box");
+    const quizResult = document.querySelector(".quiz-result");
+    const scoreText = document.getElementById("scoreText");
+
+    function loadQuiz() {
+        const q = quizData[currentQuiz];
+        if (!q) return;
+
+        if (questionEl) questionEl.textContent = `Q${currentQuiz + 1}: ${q.question}`;
+        if (optionsEl) {
+            optionsEl.innerHTML = "";
+            q.options.forEach((opt, i) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.textContent = opt;
+                btn.onclick = () => selectOption(i);
+                optionsEl.appendChild(btn);
+            });
+        }
+    }
+
+    function selectOption(selected) {
+        const q = quizData[currentQuiz];
+        if (q && selected === q.answer) score++;
+        
+        currentQuiz++;
+        if (currentQuiz < quizData.length) {
+            loadQuiz();
+        } else {
+            showResult();
+        }
+    }
+
+    function showResult() {
+        if (quizBox) quizBox.style.display = "none";
+        if (quizResult) quizResult.style.display = "block";
+        if (scoreText) {
+            const percentage = Math.round((score / quizData.length) * 100);
+            let message = "";
+            
+            if (percentage >= 90) {
+                message = "Excellent! You're a cybersecurity expert! 🏆";
+            } else if (percentage >= 70) {
+                message = "Great job! You have good cybersecurity knowledge! 🌟";
+            } else if (percentage >= 50) {
+                message = "Good effort! Keep learning about cybersecurity! 📚";
+            } else {
+                message = "Keep practicing! Review the safety tips section. 💪";
+            }
+            
+            scoreText.textContent = `You scored ${score} / ${quizData.length} (${percentage}%)\n${message}`;
+        }
+    }
+
+    function restartQuiz() {
+        currentQuiz = 0;
+        score = 0;
+        if (quizBox) quizBox.style.display = "block";
+        if (quizResult) quizResult.style.display = "none";
+        loadQuiz();
+    }
+
+    const restartBtn = document.getElementById("restartBtn");
+    if (restartBtn) restartBtn.addEventListener("click", restartQuiz);
+
+    loadQuiz();
+
+    // ===============================================
+    // BACK TO TOP BUTTON
+    // ===============================================
+    window.addEventListener("scroll", () => {
+        const btn = document.getElementById("topBtn");
+        if (btn) btn.classList.toggle("show", window.scrollY > 300);
+    });
+
+    const topBtn = document.getElementById("topBtn");
+    if (topBtn) topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+    // ===============================================
+    // LANGUAGE TOGGLE
+    // ===============================================
+    const translations = {
+        ta: {
+            "title": "சைபர் பாதுகாப்பு விழிப்புணர்வு தளம்",
+            "header-title": "சைபர் பாதுகாப்பு விழிப்புணர்வு தளம்",
+            "nav-threats": "அச்சுறுத்தல்கள்",
+            "nav-tips": "பாதுகாப்பு குறிப்புகள்",
+            "nav-quiz": "வினாடி வினா",
+            "nav-faq": "கேள்விகள்",
+            "nav-resources": "வளங்கள்",
+            "sdg-text": "எச்சரிக்கையாக இருங்கள், பாதுகாப்பாக இருங்கள்: சைபர் பாதுகாப்பு என்பது அனைவரின் பொறுப்பு | SDG 16",
+            "hero-title": "புத்திசாலியாக இருங்கள், இணையத்தில் பாதுகாப்பாக இருங்கள்",
+            "hero-desc": "சைபர் அச்சுறுத்தல்களிலிருந்து உங்களை காப்பாற்ற விழிப்புணர்வுடன் இருங்கள்.",
+            "hero-btn": "விழிப்புணர்வு வினாடி வினா எழுதுங்கள்",
+            "threats-title": "பொதுவான இணைய அச்சுறுத்தல்கள்",
+            "tips-title": "இணைய பாதுகாப்பு குறிப்புகள்",
+            "quiz-title": "இணைய பாதுகாப்பு வினாடி வினா",
+            "faq-title": "அடிக்கடி கேட்கப்படும் கேள்விகள்",
+            "res-title": "பயனுள்ள வளங்கள்",
+            "res-text": "மேலும் தெரிந்து கொள்ள அதிகாரப்பூர்வ இணைய பாதுகாப்பு தளங்களை பாருங்கள்."
+        },
+        en: {
+            "title": "Cybersecurity Awareness Portal",
+            "header-title": "Cybersecurity Awareness Portal",
+            "nav-threats": "Threats",
+            "nav-tips": "Safety Tips",
+            "nav-quiz": "Quiz",
+            "nav-faq": "FAQ",
+            "nav-resources": "Resources",
+            "sdg-text": "Stay Alert, Stay Protected: Cyber Safety Is Everyone's Responsibility | SDG 16: Peace, Justice and Strong Institutions",
+            "hero-title": "Be smart, be safe online",
+            "hero-desc": "Protect your personal data and privacy from cyber threats through awareness and prevention.",
+            "hero-btn": "Take the awareness quiz",
+            "threats-title": "Common Online Threats",
+            "tips-title": "Online Safety Tips",
+            "quiz-title": "Cyber Safety Quiz",
+            "faq-title": "Frequently Asked Questions",
+            "res-title": "Useful Resources",
+            "res-text": "Visit official cybersecurity websites for more awareness and learning materials."
+        }
+    };
+
+    const langSelect = document.getElementById("languageSelect");
+    if (langSelect) {
+        langSelect.addEventListener("change", function() {
+            const lang = this.value;
+            const mapping = translations[lang];
+            if (!mapping) return;
+
+            for (const id in mapping) {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.textContent = mapping[id];
+                }
+                if (id === 'title') {
+                    document.title = mapping[id];
+                }
+            }
+        });
+    }
+
+    // ===============================================
+    // ENHANCED AI CHATBOT WITH KNOWLEDGE BASE
+    // ===============================================
+    
+    const chatbotToggle = document.getElementById("chatbot-toggle");
+    const chatbotWindow = document.getElementById("chatbot-window");
+    const chatClose = document.getElementById("chat-close");
+    const chatMessages = document.getElementById("chat-messages");
+    const chatInput = document.getElementById("chat-input");
+    const chatSend = document.getElementById("chat-send");
+
+    // Comprehensive cybersecurity knowledge base
+    const knowledgeBase = {
+        "phishing": "Phishing is a cybercrime where attackers try to trick you into revealing personal information through fake emails or websites. Always verify the sender, check for spelling errors, and never click suspicious links. Hover over links to see the actual URL before clicking.",
+        
+        "password": "A strong password should be at least 12 characters long, include uppercase and lowercase letters, numbers, and special symbols (like @#$%). Never reuse passwords across different accounts. Consider using a password manager to generate and store secure passwords.",
+        
+        "two-factor authentication": "Two-factor authentication (2FA) adds an extra security layer by requiring two forms of verification - something you know (password) and something you have (phone code or authentication app). Always enable 2FA on important accounts like email, banking, and social media.",
+        
+        "malware": "Malware is malicious software designed to damage or gain unauthorized access to your system. Types include viruses, worms, trojans, and spyware. Protect yourself by keeping software updated, using antivirus software, and avoiding suspicious downloads.",
+        
+        "ransomware": "Ransomware encrypts your files and demands payment for decryption. Prevention: regularly backup data to external drives, keep systems updated, don't open suspicious emails, and use reliable antivirus software. Never pay the ransom as there's no guarantee you'll get your files back.",
+        
+        "vpn": "A VPN (Virtual Private Network) encrypts your internet connection and hides your IP address, protecting your privacy online. Use VPNs especially on public Wi-Fi networks to prevent hackers from intercepting your data.",
+        
+        "public wifi": "Public Wi-Fi networks are not secure. Avoid accessing banking, shopping, or sensitive accounts on public networks. If necessary, use a VPN to encrypt your connection. Turn off file sharing and automatic connections to unknown networks.",
+        
+        "backup": "Regular backups protect against data loss from ransomware, hardware failure, or accidents. Follow the 3-2-1 rule: keep 3 copies of your data, on 2 different storage types, with 1 copy offsite (cloud storage). Automate backups when possible.",
+        
+        "antivirus": "Antivirus software detects, prevents, and removes malware. Keep it updated to protect against new threats. Run regular scans, enable real-time protection, and use reputable antivirus programs from trusted vendors.",
+        
+        "social engineering": "Social engineering manipulates people into divulging confidential information. Attackers may impersonate authority figures, create urgency, or use personal information. Always verify identities, be skeptical of urgent requests, and never share sensitive info without confirmation.",
+        
+        "https": "HTTPS (Hypertext Transfer Protocol Secure) encrypts data between your browser and the website, protecting sensitive information. Always look for the padlock icon in the address bar when entering passwords or payment details. Avoid entering sensitive data on HTTP sites.",
+        
+        "firewall": "A firewall monitors and controls incoming and outgoing network traffic based on security rules. It acts as a barrier between trusted internal networks and untrusted external networks. Keep your firewall enabled on all devices.",
+        
+        "software update": "Software updates patch security vulnerabilities that hackers exploit. Enable automatic updates when possible, especially for operating systems, browsers, and security software. Regular updates are your first line of defense against cyber attacks.",
+        
+        "data breach": "A data breach occurs when unauthorized parties access confidential information. If you're affected: change passwords immediately, enable 2FA, monitor accounts for suspicious activity, and consider credit monitoring services. Report breaches to relevant authorities.",
+        
+        "identity theft": "Identity theft occurs when someone uses your personal information for fraud. Protect yourself: shred sensitive documents, monitor financial statements, use strong passwords, enable 2FA, and be cautious about sharing personal information online.",
+        
+        "safe browsing": "Safe browsing tips: verify website legitimacy before entering information, look for HTTPS, avoid clicking suspicious ads, use ad blockers, keep browsers updated, and clear cookies regularly. Be skeptical of too-good-to-be-true offers.",
+        
+        "email security": "Email security best practices: verify sender addresses, don't click suspicious links, scan attachments before opening, use spam filters, enable 2FA on email accounts, and be wary of urgent requests for personal information.",
+        
+        "mobile security": "Mobile security tips: keep OS updated, download apps only from official stores, review app permissions, use screen locks, enable remote wipe features, avoid public charging stations (or use USB data blockers), and backup data regularly.",
+        
+        "iot security": "IoT (Internet of Things) devices can be vulnerable. Secure them by: changing default passwords, keeping firmware updated, using separate network for IoT devices, disabling unnecessary features, and researching security before purchasing.",
+        
+        "zero day": "A zero-day vulnerability is a security flaw unknown to the software vendor. Protection: keep software updated, use security software with behavior monitoring, practice safe browsing, and maintain regular backups in case of exploitation."
+    };
+
+    // Toggle chatbot visibility
+    if (chatbotToggle) {
+        chatbotToggle.addEventListener("click", () => {
+            if (chatbotWindow) {
+                const isHidden = chatbotWindow.style.display === "none" || !chatbotWindow.style.display;
+                chatbotWindow.style.display = isHidden ? "flex" : "none";
+            }
+        });
+    }
+
+    if (chatClose) {
+        chatClose.addEventListener("click", () => {
+            if (chatbotWindow) chatbotWindow.style.display = "none";
+        });
+    }
+
+    // AI Chatbot Response Logic
+    function getBotResponse(userMessage) {
+        const msg = userMessage.toLowerCase().trim();
+        
+        // Check knowledge base
+        for (const [key, value] of Object.entries(knowledgeBase)) {
+            if (msg.includes(key)) {
+                return value;
+            }
+        }
+        
+        // Greeting responses
+        if (msg.match(/\b(hi|hello|hey|greetings)\b/)) {
+            return "Hello! I'm your cybersecurity assistant. I can help you with topics like phishing, passwords, malware, ransomware, VPN, public Wi-Fi safety, backups, and more. What would you like to know?";
+        }
+        
+        // Help/guidance
+        if (msg.match(/\b(help|assist|guide)\b/)) {
+            return "I can help you with: \n• Phishing & Email Security\n• Strong Passwords & 2FA\n• Malware & Ransomware\n• Safe Browsing Tips\n• VPN & Public Wi-Fi\n• Data Backups\n• Software Updates\n• Mobile Security\n\nJust ask me about any of these topics!";
+        }
+        
+        // Thanks
+        if (msg.match(/\b(thank|thanks)\b/)) {
+            return "You're welcome! Stay safe online and feel free to ask if you have more questions about cybersecurity! 🛡️";
+        }
+        
+        // Quiz related
+        if (msg.match(/\b(quiz|test|questions)\b/)) {
+            return "Our cybersecurity quiz has 15 questions covering essential security topics! Scroll up to the Quiz section to test your knowledge. It's a great way to learn!";
+        }
+        
+        // SDG related
+        if (msg.match(/\b(sdg|sustainable development)\b/)) {
+            return "This portal supports SDG 16: Peace, Justice and Strong Institutions. Cybersecurity awareness helps build safer digital communities, protects rights, and promotes institutional accountability in the digital age.";
+        }
+        
+        // Default response for unknown queries
+        return "I'm not sure about that specific question. Try asking about: phishing, passwords, malware, ransomware, VPN, Wi-Fi security, backups, firewalls, 2FA, or software updates. I have detailed information on these cybersecurity topics!";
+    }
+
+    // Add bot message to chat
+    function addBotMessage(message) {
+        if (chatMessages) {
+            const msgDiv = document.createElement("div");
+            msgDiv.className = "bot-message";
+            msgDiv.textContent = message;
+            chatMessages.appendChild(msgDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+    }
+
+    // Add user message to chat
+    function addUserMessage(message) {
+        if (chatMessages) {
+            const msgDiv = document.createElement("div");
+            msgDiv.className = "user-message";
+            msgDiv.textContent = message;
+            chatMessages.appendChild(msgDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+    }
+
+    // Send message handler
+    function sendMessage() {
+        const message = chatInput.value.trim();
+        if (message) {
+            addUserMessage(message);
+            chatInput.value = "";
+            
+            // Simulate thinking delay
+            setTimeout(() => {
+                const response = getBotResponse(message);
+                addBotMessage(response);
+            }, 500);
+        }
+    }
+
+    if (chatSend) {
+        chatSend.addEventListener("click", sendMessage);
+    }
+
+    if (chatInput) {
+        chatInput.addEventListener("keypress", (e) => {
+            if (e.key === "Enter") {
+                sendMessage();
+            }
+        });
+    }
+});
+    </script>
+</body>
+</html>
